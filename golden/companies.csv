@@ -1,0 +1,6 @@
+ticker,legal_name,country,cik,cnv_id,exchange,reporting_std,fiscal_ye_month
+AAPL,Apple Inc.,US,0000320193,,NASDAQ,US_GAAP,9
+MSFT,Microsoft Corporation,US,0000789019,,NASDAQ,US_GAAP,6
+XOM,Exxon Mobil Corporation,US,0000034088,,NYSE,US_GAAP,12
+YPFD,YPF S.A.,AR,,TBD,BYMA,IFRS_IAS29,12
+BMA,Banco Macro S.A.,AR,,TBD,BYMA,IFRS_IAS29,12
