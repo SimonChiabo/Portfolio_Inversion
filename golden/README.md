@@ -24,11 +24,30 @@ de la presentacion en si (10-Q/10-K, PDF de AIF), leido y tipeado a mano.
 - Companias argentinas (YPFD, BMA): fuente son los PDFs de AIF, que requieren
   el pipeline de extraccion de F4 (no existe todavia). Filas identificadas,
   cero valores.
-- Companias US (AAPL, MSFT, XOM): se pueden completar a mano leyendo el
-  10-Q/10-K correspondiente en EDGAR (no via API/JSON, sino el documento).
-  Al completar una celda, llenar tambien `source_url` (link al filing en
-  EDGAR), `accession_or_doc` (numero de accession), `page_or_tag`,
-  `entered_by` y `entered_at`.
+- Companias US (AAPL, MSFT, XOM): `source_url` y `accession_or_doc` ya estan
+  pre-completados para las 192 filas (3 empresas x 8 trimestres x 8
+  conceptos), apuntando al documento real del 10-Q/10-K en EDGAR (no a la
+  API JSON — es la misma fuente que usara el ingestor de F1, usarla para
+  poblar el golden dataset lo volveria circular). `period_end` de AAPL se
+  ajusto a la fecha real de cierre fiscal reportada (año fiscal termina en
+  septiembre), MSFT y XOM ya coincidian con el trimestre calendario. Falta
+  unicamente: abrir el link, leer el numero, y completar `value`,
+  `page_or_tag` (pagina donde esta), `entered_by` y `entered_at`.
+
+  **Convencion de signo al tipear `value`** (ver `src/normalize/concepts.py`):
+  `total_liabilities`, `total_equity` y `capex` van **negativos** aunque el
+  filing los muestre como magnitud positiva. `revenue`, `net_income`,
+  `total_assets`, `cfo` y `eps_diluted` van tal cual aparecen.
+
+  **Trimestres donde el filing es un 10-K (anual), no un 10-Q trimestral** —
+  para `revenue`, `net_income`, `cfo` y `capex` en estas filas, el 10-K solo
+  trae la cifra del año completo; hay que sacar el trimestre del comunicado
+  de resultados (8-K) o restar los tres 10-Q anteriores. `total_assets`,
+  `total_liabilities` y `total_equity` no tienen este problema (son una foto
+  a esa fecha, estan directo en el 10-K):
+  - AAPL: trimestre con cierre 2024-09-28 y 2025-09-27
+  - MSFT: trimestre con cierre 2024-06-30 y 2025-06-30
+  - XOM: trimestre con cierre 2024-12-31 y 2025-12-31
 
 ## Consecuencia
 
