@@ -1,0 +1,33 @@
+# Env / secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Data (raw payloads and derived exports are regenerable / too large for git)
+data/raw/
+data/exports/
+
+# Backups (encrypted DB dumps; never belong in version control)
+backups/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
