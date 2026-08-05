@@ -17,7 +17,7 @@ de la presentacion en si (10-Q/10-K, PDF de AIF), leido y tipeado a mano.
 - `companies.csv`: 5 empresas (3 US, 2 ARG) con identificadores publicos.
   `cnv_id` de las argentinas queda `TBD`: no se verifico el ID de registro
   CNV real, no inventar.
-- `financial_facts_template.csv`: grilla vacia de 5 empresas x 8 trimestres
+- `financial_facts.csv`: grilla vacia de 5 empresas x 8 trimestres
   x 8 conceptos core (revenue, net_income, total_assets, total_liabilities,
   total_equity, cfo, capex, eps_diluted). Todas las celdas `value` estan
   vacias a proposito.

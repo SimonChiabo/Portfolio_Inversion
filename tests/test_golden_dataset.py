@@ -1,7 +1,7 @@
 """Tests estructurales sobre golden/. Ver golden/README.md para el contrato.
 
 Estos tests validan forma, no veracidad: que companies.csv y
-financial_facts_template.csv tengan las columnas esperadas, que todo
+financial_facts.csv tengan las columnas esperadas, que todo
 ticker/concept_id referenciado exista, y que ninguna fila con `value`
 cargado le falte procedencia. Si el dataset todavia no tiene valores
 cargados a mano (estado esperado al cierre de esta sesion), el test que

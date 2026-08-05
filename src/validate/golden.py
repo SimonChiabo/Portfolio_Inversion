@@ -52,4 +52,4 @@ def load_companies() -> pd.DataFrame:
 
 
 def load_facts_template() -> pd.DataFrame:
-    return pd.read_csv(GOLDEN_DIR / "financial_facts_template.csv", dtype=str).fillna("")
+    return pd.read_csv(GOLDEN_DIR / "financial_facts.csv", dtype=str).fillna("")

@@ -10,9 +10,16 @@ Convencion de `sign` (ver docs/decisions.md para el detalle):
        => total_assets + total_liabilities + total_equity == 0
           (cuando cada uno es la suma de sus componentes, ya con signo)
   IS:  +1 ingresos/ganancias · -1 gastos/perdidas
-       => net_income == suma con signo de los componentes de resultado
+       => net_income == suma con signo de los componentes de resultado,
+          usando solo lineas de detalle (no subtotales como gross_profit,
+          operating_income o pretax_income, que tambien llevan +1 pero
+          duplicarian el conteo si se suman junto a sus componentes)
   CF:  +1 entradas de caja · -1 salidas de caja
        => net_change_in_cash == cfo + cfi + cff + effect_of_fx_on_cash
+
+  sign = 0 esta reservado para conceptos cuyo signo economico depende del
+  hecho puntual (p.ej. resultado por venta de activos: puede ser ganancia
+  o perdida) — no normalizar, el valor ya viene con el signo correcto.
 
 Fuera de alcance v1 (quedan para F4): conceptos bancarios (NIM, CET1, NPL,
 P/TBV) y RECPAM. No agregar aca sin actualizar el roadmap.
@@ -46,7 +53,7 @@ CONCEPTS: list[Concept] = [
     Concept("interest_expense", "IS", -1, "Gastos financieros por deuda"),
     Concept("interest_income", "IS", 1, "Ingresos financieros"),
     Concept("equity_in_earnings_affiliates", "IS", 1, "Resultado de inversiones bajo metodo de la participacion"),
-    Concept("gain_loss_on_sale_of_assets", "IS", 1, "Resultado por venta de activos (signo segun el hecho)"),
+    Concept("gain_loss_on_sale_of_assets", "IS", 0, "Resultado por venta de activos; puede ser ganancia o perdida, el signo ya viene correcto en el hecho y no debe normalizarse"),
     Concept("other_nonoperating_income_expense", "IS", 1, "Otros resultados no operativos"),
     Concept("pretax_income", "IS", 1, "Subtotal: resultado antes de impuestos"),
     Concept("income_tax_expense", "IS", -1, "Impuesto a las ganancias"),
@@ -109,7 +116,7 @@ CONCEPTS: list[Concept] = [
     Concept("depreciation_amortization_cf", "CF", 1, "D&A, ajuste no monetario en CFO"),
     Concept("stock_based_compensation", "CF", 1, "Compensacion en acciones, ajuste no monetario"),
     Concept("deferred_income_taxes_noncash", "CF", 1, "Impuesto diferido, ajuste no monetario"),
-    Concept("gain_loss_on_disposal_cf", "CF", -1, "Resultado por venta de activos, ajuste no monetario en CFO"),
+    Concept("gain_loss_on_disposal_cf", "CF", 0, "Ajuste no monetario en CFO por resultado de venta de activos; puede ser ganancia o perdida, el signo ya viene correcto en el hecho y no debe normalizarse"),
     Concept("change_in_working_capital", "CF", 1, "Variacion neta de capital de trabajo"),
     Concept("other_operating_noncash", "CF", 1, "Otros ajustes no monetarios en CFO"),
     Concept("capex", "CF", -1, "Inversion en propiedad, planta y equipo"),
